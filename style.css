@@ -1,0 +1,75 @@
+/* ===== Smart Lock — dark control panel ===== */
+:root {
+  --bg-1: #0a0e17;
+  --bg-2: #161033;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-main: #eef0f7;
+  --text-muted: #8a90a8;
+  --accent: #35e6c4;       /* acceso concedido (turquesa) */
+  --accent-glow: rgba(53, 230, 196, 0.35);
+  --danger: #ff5d73;       /* asegurado (rojo) */
+  --danger-glow: rgba(255, 93, 115, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2.5rem; padding: 2rem 1.5rem;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(53, 230, 196, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(122, 92, 255, 0.14), transparent 50%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+}
+
+h1 { margin: 0; font-size: 1.9rem; text-align: center; }
+h1 span {
+  display: block; margin-top: 0.35rem; font-size: 0.8rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
+}
+
+.panel {
+  width: 100%; max-width: 380px;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 1.75rem; border-radius: 20px;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.puerta-btn {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  padding: 1.2rem; border-radius: 14px;
+  border: 1px solid var(--panel-border);
+  color: var(--text-main); font-size: 1.1rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease;
+}
+
+/* Estado: Cerrada (Rojo) */
+.puerta-btn.cerrada {
+  background: linear-gradient(135deg, rgba(255, 93, 115, 0.12), rgba(122, 92, 255, 0.10));
+}
+.puerta-btn.cerrada:hover {
+  border-color: var(--danger); box-shadow: 0 8px 24px var(--danger-glow);
+}
+
+/* Estado: Abierta (Turquesa) */
+.puerta-btn.abierta {
+  background: linear-gradient(135deg, rgba(53, 230, 196, 0.12), rgba(122, 92, 255, 0.10));
+}
+.puerta-btn.abierta:hover {
+  border-color: var(--accent); box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.puerta-btn:active { transform: translateY(2px); }
+
+#estado {
+  min-height: 1.4rem; text-align: center; font-size: 0.9rem;
+  color: var(--text-muted); font-weight: 500;
+}
+#estado.ok { color: var(--accent); }
+#estado.error { color: var(--danger); }
